@@ -1,0 +1,11 @@
+<p>Stock Page</p>
+<hr>
+<div class="row">
+    <div class="col">
+       <stock-add (OnNewStock)="stockSevice.addStock($event)"></stock-add>
+    </div>
+    <div class="col">
+        <stock-list [stockList]="stockSevice.stocklist()"></stock-list>
+    </div>
+</div>
+ 

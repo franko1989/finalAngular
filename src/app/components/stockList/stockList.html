@@ -1,0 +1,14 @@
+<h1>{{ stockTitle() }}</h1>
+<ol>
+  @for (stock of stockList(); track stock.id) {
+  <li>
+    {{ stock.name }} - {{ stock.cuantity }}
+    <span [class.text-success]="stock.avaliable" [class.text-danger]="!stock.avaliable">
+      {{ stock.avaliable ? 'Disponible' : 'Agotado' }}
+    </span>
+    @if (stock.cuantity <= 2) {
+      <small class="text-warning">stock menor a 2</small>
+    }
+  </li>
+}
+</ol>

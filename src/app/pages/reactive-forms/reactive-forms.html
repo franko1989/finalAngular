@@ -1,0 +1,89 @@
+<h1>{{this.name()|titlecase}} </h1>
+<h2>Formularios Reactivos</h2>
+<div class="row container">
+    <div class="col">
+        <form autocomplete="off" [formGroup]="myform">
+            <div class="mb-3 row">
+                <label>Producto</label>
+                <div class="col">
+                    <input type="text" 
+                           class="form-control"
+                           placeholder="Nombre"
+                           formControlName="product">
+                </div>
+
+            </div>
+            <div class="mb-3 row">
+                <label>Precio</label>
+                <div class="col">
+                    <input type="number" 
+                           class="form-control"
+                           placeholder="Cantidad"
+                           formControlName="cuantity">
+                </div>
+
+            </div>
+            <div class="mb-3 row">
+                <label>Existencia</label>
+                <div class="col">
+                    <input type="number" 
+                           class="form-control"
+                           placeholder="Existencia"
+                           formControlName="existance">
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col">
+                    <button type="submit"
+                            class="btn btn-primary ">
+                        Guardar
+                    </button>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<div class="row mt-5" >
+    <div class="col">
+
+        <span>Valid</span>
+        <pre>{{myform.valid | json}}</pre>
+
+        <span>Pristine</span>
+        <pre>{{myform.pristine |json}}</pre>
+
+        <span>Touched</span>
+        <pre>{{myform.touched |json}}</pre>
+
+        <span>Value</span>
+        <pre>{{myform.value |json}}</pre>
+
+    </div>
+
+    <div class="col">
+        <span>Errors product</span>
+        <pre>{{myform.controls.product.errors |json}}</pre>
+
+        <span>Errors cuantity</span>
+        <pre>{{myform.controls.cuantity.errors |json}}</pre>
+  
+        <span>Errors existance</span>
+        <pre>{{myform.controls.existance.errors |json}}</pre>
+
+    </div>
+
+    <div class="col">
+        <span>product</span>
+        <pre>{{myform.controls.product.value|json}}</pre>
+        
+        <span>cuantity</span>
+        <pre>{{myform.controls.cuantity.value|json}}</pre>
+
+        <span>existance</span>
+        <pre>{{myform.controls.existance.value|json}}</pre>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+<h1>{{ stockAddTitle() }}</h1>
+<div class="mb-5">
+  <h5>Desde el Signal: {{ this.name() }}</h5>
+
+  <input
+    type="text"
+    class="form-control"
+    placeholder="Nombre"
+    [value]="this.name()"
+    (change)="this.name.set(txtName.value)"
+    (input)="name.set(txtName.value)"
+    #txtName
+  />
+  
+</div>
+<div>
+  <h5>Cantidad: {{ this.cuantity()||0 }}</h5>
+  <input
+    type="number"
+    class="form-control"
+    placeholder="Cantidad"
+    [value]="this.cuantity()"
+    (change)="this.cuantity.set(txtCuantity.valueAsNumber)"
+    (input)="cuantity.set(txtCuantity.valueAsNumber)"
+    #txtCuantity
+  />
+</div>
+<br>
+
+
+
+<button class="mt-3 btn btn-primary" 
+        (click)="AddStock()" >
+    Agregar
+</button>

@@ -1,0 +1,12 @@
+<h3>Lista de Stock</h3>
+
+<ul>
+  <li *ngFor="let item of stockList">
+    {{ item.name }} - {{ item.cuantity }}
+    <span [ngClass]="{ 'text-success': item.avaliable, 'text-danger': !item.avaliable }">
+      {{ item.avaliable ? '(Disponible)' : '(Agotado)' }}
+    </span>
+  </li>
+</ul>
+
+
