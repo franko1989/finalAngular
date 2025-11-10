@@ -4,11 +4,12 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-reactive-forms',
+  standalone: true,
   imports: [ReactiveFormsModule,TitleCasePipe, JsonPipe],
   templateUrl: './reactive-forms.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export  default class ReactiveForms implements OnInit {
+export class ReactiveForms implements OnInit {
   
   public name=signal("carlos llapaco")
   

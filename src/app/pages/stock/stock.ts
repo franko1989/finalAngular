@@ -10,6 +10,6 @@ import {StockList} from '../../components/stockList/stockList';
   templateUrl: './stock.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class Stock {
+export class Stock {
   public stockSevice=inject(StockService)
  }

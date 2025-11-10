@@ -1,0 +1,9 @@
+<div *ngIf="book$ | async as book; else noBook">
+	<h2>{{ book.title || 'Sin título' }}</h2>
+	<p><strong>ID:</strong> {{ book.id }}</p>
+	<p><strong>Autor:</strong> {{ book.author || book.autor || 'Desconocido' }}</p>
+	<p><strong>Descripción:</strong> {{ book.description || book.desc || '—' }}</p>
+</div>
+<ng-template #noBook>
+	<p>Libro no encontrado.</p>
+</ng-template>

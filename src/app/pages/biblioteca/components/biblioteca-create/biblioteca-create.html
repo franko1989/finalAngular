@@ -1,0 +1,85 @@
+<div class="container" style="padding:16px">
+	<h3>Crear libro</h3>
+	<form [formGroup]="form" (ngSubmit)="save()" autocomplete="off">
+		<div class="mb-2">
+			<label class="form-label">Título</label>
+			<input class="form-control" formControlName="title" />
+					<div *ngIf="form.controls.title.touched && form.controls.title.invalid" class="text-danger small">
+						<div *ngIf="form.controls.title.errors?.['required']">El título es obligatorio.</div>
+						<div *ngIf="form.controls.title.errors?.['minlength']">Mínimo 3 caracteres.</div>
+					</div>
+		</div>
+
+		<div class="mb-2">
+			<label class="form-label">Autor</label>
+			<input class="form-control" formControlName="author" />
+					<div *ngIf="form.controls.author.touched && form.controls.author.invalid" class="text-danger small">
+						<div *ngIf="form.controls.author.errors?.['required']">El autor es obligatorio.</div>
+					</div>
+		</div>
+
+    <div class="mb-2">
+      <label class="form-label">Género</label>
+      <input class="form-control" formControlName="genre" />
+      <div *ngIf="form.controls.genre.touched && form.controls.genre.invalid" class="text-danger small">
+        <div *ngIf="form.controls.genre.errors?.['required']">El género es obligatorio.</div>
+      </div>
+    </div>		<div class="mb-2">
+			<label class="form-label">Stock</label>
+			<input type="number" class="form-control" formControlName="stock" />
+					<div *ngIf="form.controls.stock.touched && form.controls.stock.invalid" class="text-danger small">
+						<div *ngIf="form.controls.stock.errors?.['required']">El stock es obligatorio.</div>
+						<div *ngIf="form.controls.stock.errors?.['min']">El stock no puede ser negativo.</div>
+					</div>
+		</div>
+
+		<div>
+			<button class="btn btn-primary" type="submit" [disabled]="form.invalid">Guardar</button>
+		</div>
+	</form>
+
+  
+  <div class="row mt-5">
+    <div class="col">
+      <span><strong>Valid</strong></span>
+      <pre>{{ form.valid | json }}</pre>
+
+      <span><strong>Pristine</strong></span>
+      <pre>{{ form.pristine | json }}</pre>
+
+      <span><strong>Touched</strong></span>
+      <pre>{{ form.touched | json }}</pre>
+
+      <span><strong>Value</strong></span>
+      <pre>{{ form.value | json }}</pre>
+    </div>
+
+    <div class="col">
+      <span><strong>Errors title</strong></span>
+      <pre>{{ form.controls.title.errors | json }}</pre>
+
+      <span><strong>Errors author</strong></span>
+      <pre>{{ form.controls.author.errors | json }}</pre>
+
+      <span><strong>Errors genre</strong></span>
+      <pre>{{ form.controls.genre.errors | json }}</pre>
+
+      <span><strong>Errors stock</strong></span>
+      <pre>{{ form.controls.stock.errors | json }}</pre>
+    </div>
+
+    <div class="col">
+      <span><strong>title</strong></span>
+      <pre>{{ form.controls.title.value | json }}</pre>
+
+      <span><strong>author</strong></span>
+      <pre>{{ form.controls.author.value | json }}</pre>
+
+      <span><strong>genre</strong></span>
+      <pre>{{ form.controls.genre.value | json }}</pre>
+
+      <span><strong>stock</strong></span>
+      <pre>{{ form.controls.stock.value | json }}</pre>
+    </div>
+  </div>
+</div>

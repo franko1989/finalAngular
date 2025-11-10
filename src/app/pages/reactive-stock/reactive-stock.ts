@@ -11,7 +11,7 @@ import { ReactiveStockList } from '../../components/reactiveStockList/reactiveSt
   templateUrl: './reactive-stock.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class ReactiveStock {
+export class ReactiveStock {
   public title = signal('Formulario Reactivo de Stock');
   
   private fb = new FormBuilder();
